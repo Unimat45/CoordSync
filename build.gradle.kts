@@ -3,8 +3,8 @@ plugins {
 }
 
 group = "io.github.unimat45"
-version = "3.0"
-description = "coord-plugin"
+version = "3.1"
+description = "CoordSync"
 
 // Oldest Minecraft version the plugin supports. The plugin is compiled against this API,
 // so any use of a method that doesn't exist on 1.8 fails the build.

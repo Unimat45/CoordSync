@@ -1,1 +1,1 @@
-rootProject.name = "coord-plugin"
+rootProject.name = "CoordSync"

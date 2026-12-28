@@ -2,6 +2,7 @@ package io.github.unimat45;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
@@ -17,14 +18,20 @@ import io.github.unimat45.commands.DeleteCoordCommand;
 import io.github.unimat45.commands.PendingOverwrites;
 import io.github.unimat45.commands.SaveCoordCommand;
 import io.github.unimat45.commands.ShowCoordCommand;
+import io.github.unimat45.storage.DataFolderMigration;
 import io.github.unimat45.storage.LocationStore;
 import io.github.unimat45.storage.YamlLocationFile;
 
 /**
  * Main entry point of the plugin
  */
-public class CoordPlugin extends JavaPlugin {
+public class CoordSync extends JavaPlugin {
 	private static final String FILE_NAME = "locations.yml";
+
+	/**
+	 * Data folder name used before the plugin was renamed to CoordSync (up to 3.0)
+	 */
+	private static final String OLD_FOLDER_NAME = "coordonates-finder";
 
 	/**
 	 * How long players have to repeat /save-coord to confirm replacing a label
@@ -47,6 +54,11 @@ public class CoordPlugin extends JavaPlugin {
 
 	@Override
 	public void onEnable() {
+		if (!migrateOldDataFolder()) {
+			getServer().getPluginManager().disablePlugin(this);
+			return;
+		}
+
 		store = new LocationStore();
 		locationFile = new YamlLocationFile(new File(getDataFolder(), FILE_NAME), getLogger());
 
@@ -93,6 +105,30 @@ public class CoordPlugin extends JavaPlugin {
 		saveExecutor.shutdownNow();
 		saveExecutor = null;
 		write(locationFile.serialize(store));
+	}
+
+	/**
+	 * Moves the files of the old data folder (plugins/coordonates-finder) into the current one
+	 * @return false if the plugin must not run, to avoid starting without the old saved coordinates
+	 */
+	private boolean migrateOldDataFolder() {
+		Path newDir = getDataFolder().toPath();
+		Path oldDir = newDir.resolveSibling(OLD_FOLDER_NAME);
+		try {
+			if (DataFolderMigration.migrate(oldDir, newDir, FILE_NAME)) {
+				getLogger().info("Moved saved coordinates from " + oldDir + " to " + newDir);
+			}
+			if (Files.isDirectory(oldDir)) {
+				getLogger().warning(oldDir + " is no longer used, saved coordinates are in " + newDir
+						+ ". Remove it once you have checked nothing is missing");
+			}
+			return true;
+		}
+		catch (IOException e) {
+			getLogger().log(Level.SEVERE, "Could not move " + oldDir + " to " + newDir
+					+ ", disabling the plugin. Move the files by hand", e);
+			return false;
+		}
 	}
 
 	/**

@@ -1,9 +1,9 @@
 name: Release
 
 # Builds the plugin and publishes the jar as a GitHub release when a version tag is pushed:
-#   git tag v3.0 && git push origin v3.0
-# The tag must match the version in build.gradle.kts (v3.0 <-> version = "3.0").
-# Tags with a suffix (v3.1-beta1) are published as pre-releases.
+#   git tag v3.1 && git push origin v3.1
+# The tag must match the version in build.gradle.kts (v3.1 <-> version = "3.1").
+# Tags with a suffix (v3.2-beta1) are published as pre-releases.
 
 on:
   push:
@@ -55,7 +55,7 @@ jobs:
           if [[ "$GITHUB_REF_NAME" == *-* ]]; then
             prerelease=(--prerelease)
           fi
-          gh release create "$GITHUB_REF_NAME" build/libs/coord-plugin-*.jar \
+          gh release create "$GITHUB_REF_NAME" build/libs/CoordSync-*.jar \
             --title "$GITHUB_REF_NAME" \
             --generate-notes \
             --verify-tag \
