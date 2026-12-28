@@ -1,6 +1,9 @@
-name: coordonates-finder
-main: io.github.unimat45.CoordPlugin
+name: CoordSync
+main: io.github.unimat45.CoordSync
 version: ${version}
+description: Share your position and save your important named coordinates
+authors: [Unimat45]
+website: https://github.com/Unimat45/CoordSync
 api-version: '1.13'
 commands:
     coord:
