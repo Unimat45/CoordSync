@@ -55,7 +55,7 @@ jobs:
           if [[ "$GITHUB_REF_NAME" == *-* ]]; then
             prerelease=(--prerelease)
           fi
-          gh release create "$GITHUB_REF_NAME" build/libs/CoordSync-*.jar \
+          gh release create "$GITHUB_REF_NAME" build/libs/CoordSync.jar \
             --title "$GITHUB_REF_NAME" \
             --generate-notes \
             --verify-tag \

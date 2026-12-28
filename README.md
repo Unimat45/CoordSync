@@ -8,7 +8,9 @@ This is a minecraft bukkit plugin providing new commands to help easily remember
 
 ## How to use it ?
 
-Simply add the jar file into the `plugins/` folder. Works on Spigot/Paper servers from **1.8** up to **26.x**.
+Download [CoordSync.jar](https://github.com/Unimat45/CoordSync/releases/latest/download/CoordSync.jar) (always the latest release) and put it into the `plugins/` folder. Works on Spigot/Paper servers from **1.8** up to **26.x**.
+
+To update, replace `plugins/CoordSync.jar` with the new one and restart the server. You can also drop the new `CoordSync.jar` into `plugins/update/`: the server swaps it in on the next restart. `/version CoordSync` shows the installed version.
 
 There is 4 new commands available:
 
@@ -30,7 +32,7 @@ Saved coordinates are stored in `plugins/CoordSync/locations.yml`, written after
 
 ### Upgrading from 3.0 or older
 
-The plugin used to be called `coordonates-finder`. Remove the old jar and add the CoordSync one: on its first start, CoordSync moves your saved coordinates from `plugins/coordonates-finder/` to `plugins/CoordSync/` automatically. Commands and permissions are unchanged.
+The plugin used to be called `coordonates-finder`. Remove the old jar (`coord-plugin-<version>.jar`) and add `CoordSync.jar`: on its first start, CoordSync moves your saved coordinates from `plugins/coordonates-finder/` to `plugins/CoordSync/` automatically. Commands and permissions are unchanged.
 
 ## How to build from source ?
 
@@ -42,7 +44,7 @@ After that, only one command is necessery
 
 (on Windows: `gradlew.bat build`)
 
-A jar file will be built under `build/libs/CoordSync-3.1.jar`
+The jar is built as `build/libs/CoordSync.jar`
 
 `build` also runs `compatCheck`, which compiles the plugin against every supported Spigot API version (see `compatMinecraftVersions` in `build.gradle.kts`). To support a new Minecraft version, add it to that list.
 

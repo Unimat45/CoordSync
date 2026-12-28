@@ -109,6 +109,11 @@ tasks.processResources {
 }
 
 tasks.jar {
+    // No version in the file name: a new download replaces the old jar instead of sitting next to it,
+    // works with the server's plugins/update/ folder, and keeps the "latest release" download link stable.
+    // The version is in plugin.yml (/version CoordSync).
+    archiveFileName.set("CoordSync.jar")
+
     // Ship the license with the jar (GPL)
     from("LICENSE")
 }
